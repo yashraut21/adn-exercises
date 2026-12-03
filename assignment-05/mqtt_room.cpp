@@ -14,9 +14,9 @@ const char* WIFI_SSID = "ADN-IOT";
 const char* WIFI_PASSWORD = "WBNuyawB2a";
 
 const char* MQTT_SERVER = "192.168.0.1";
-const char* MQTT_CLIENT_ID = "adn-groupXY";
-const char* MQTT_USERNAME = "adn-groupXY";
-const char* MQTT_TOPIC = "adn/groupXY/temp";
+const char* MQTT_CLIENT_ID = "adn-group43";
+const char* MQTT_USERNAME = "adn-group43";
+const char* MQTT_TOPIC = "adn/group43/temp";
 
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
