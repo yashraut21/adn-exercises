@@ -133,6 +133,25 @@ void onRxData(TWiMODLR_HCIMessage& rxMsg) {
   }
 }
 
+void printDeviceEui() {
+  uint8_t deviceEui[8] = { 0 };
+  TWiMODLRResultCodes res;
+  UINT8 sta;
+
+  if (wimod.GetDeviceEUI(deviceEui, &res, &sta)) {
+    debugMsg(F("Device EUI: "));
+    for (int i = 0; i < 8; i++) {
+      debugMsgHex(deviceEui[i]);
+      if (i < 7) {
+        debugMsg(F(" "));
+      }
+    }
+    debugMsg(F("\n"));
+  } else {
+    debugMsg(F("Failed to read Device EUI\n"));
+  }
+}
+
 void setup() {
   pinMode(BUILTIN_LED, OUTPUT);
   PC_IF.begin(115200);
@@ -140,7 +159,7 @@ void setup() {
   // GPS init (from Assignment 6.2)
   gpsSerial.begin(9600, SERIAL_8N1, 16, 17);
   delay(1000);
-
+  Serial.println("hello world");
   // LoRa init
   WIMOD_IF.begin(WIMOD_LORAWAN_SERIAL_BAUDRATE, SERIAL_8N1, WIMOD_IF_RX, WIMOD_IF_TX);
   wimod.begin();
@@ -151,7 +170,9 @@ void setup() {
   if (wimod.Ping() != true) {
       debugMsg(F("FAILED\n"));
   } else {
-      debugMsg(F("OK. Starting join OTAA procedure...\n"));
+      debugMsg(F("OK.\n"));
+      printDeviceEui();
+      debugMsg(F("Starting join OTAA procedure...\n"));
       config_lora_radio();
 
       TWiMODLORAWAN_JoinParams joinParams;
