@@ -12,7 +12,11 @@ load:0x40080400,len:3164
 entry 0x4008059c
 hello world
 Ping WiMOD: OK.
+
 Device EUI: 70 B3 D5 8F F1 00 4A 35
+AppUI: 00 00 00 00 00 10 10 11
+AppKey: 44 0A 0F 61 DF 71 51 C4 60 F9 3A 9A 82 FA 87 6D
+
 Starting join OTAA procedure...
 Radio config successful, when 100 shown: 100
 DataRateIndex: 5
