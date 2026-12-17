@@ -27,3 +27,7 @@ Options: 2
 BandIndex: 129
 Error sending join request: 6
 
+TTN Mapper:
+https://ttnmapper.org/advanced-maps/
+Experiment Name: adn43
+
